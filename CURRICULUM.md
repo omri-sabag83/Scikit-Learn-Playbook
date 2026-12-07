@@ -12,14 +12,15 @@ ground here: the scikit-learn modelling workflow, and the discipline of
 *predictive* evaluation, where the question is "how well will this work on
 data it hasn't seen?", not "is this coefficient significant?".
 
-**Scope boundary:** clustering, heavy hyperparameter tuning, ensemble variants
-and neural networks are out of scope (reserved for a possible Part II).
+**Scope boundary:** Part I (Modules 1–6) leaves out clustering, heavy
+hyperparameter tuning and ensemble variants; Part II (Modules 7–9) covers those
+three. Neural networks are out of scope in both parts.
 
 ---
 
 ## Progress
 
-`🟩🟩🟩🟩🟩🟩` **100% complete (6/6 modules)**
+`🟩🟩🟩🟩🟩🟩🟩⬜⬜` **78% complete (7/9 modules)**
 
 ⬜ Not started · 🟨 In progress · 🟩 Completed
 
@@ -31,6 +32,9 @@ and neural networks are out of scope (reserved for a possible Part II).
 | 4 | Evaluation Metrics under Class Imbalance | 🟩 Completed | 2026-09-27 |
 | 5 | Calibration: Can You Trust the Probabilities? | 🟩 Completed | 2026-09-28 |
 | 6 | The Risk Score: Building It and Deciding Whether to Trust It | 🟩 Completed | 2026-09-30 |
+| 7 | Clustering for Segmentation *(recap)* | 🟩 Completed | 2026-12-07 |
+| 8 | Hyperparameter Tuning | ⬜ Not started | |
+| 9 | Ensemble Variants | ⬜ Not started | |
 
 ---
 
@@ -46,6 +50,12 @@ Each module has:
   convention as the A/B Testing Playbook)
 - **Interview angle**: how it tends to come up in analyst interviews
 
+**Recap module** (Module 7 only): its topic is already covered in an earlier
+repo, so the module is deliberately shorter: a short concept summary, the
+earlier repo's *printed* numbers with a link to the exact notebook and section,
+one compact recomputation on this playbook's dataset, and key takeaways. The
+full treatment lives at the link.
+
 **Standards applied in every notebook:** findings tagged **Observation** (what
 the data shows), **Hypothesis** (a proposed explanation, not yet tested) or
 **Conclusion** (what the evidence supports). Correlation vs. causation stated
@@ -53,7 +63,7 @@ explicitly for every driver. No evaluation ever touches data the model was fitte
 on. Every printed statistic gets a plain-English sentence.
 
 **Datasets** (both public, licensed CC BY 4.0, which allows reuse with attribution):
-- **UCI Default of Credit Card Clients** (Yeh & Lien, 2009): Modules 2–6, the
+- **UCI Default of Credit Card Clients** (Yeh & Lien, 2009): Modules 2–9, the
   running dataset. 30,000 Taiwanese card holders (2005), 22.1% defaulted the
   following month. Credit scoring is the classic risk-score use case.
 - **UCI Bank Marketing** (Moro, Laureano & Cortez, 2011): Module 1 only. 45,211
@@ -61,11 +71,13 @@ on. Every printed statistic gets a plain-English sentence.
   documented leaky feature (`duration`), which teaches leakage better than a
   made-up example.
 
-**The locked split** (Modules 2–6): the credit data is split once, with a fixed
+**The locked split** (Modules 2–9): the credit data is split once, with a fixed
 seed, into 60% training / 20% validation / 20% testing (see `common.py`). Modules 2–5
 compare models only on cross-validation and the validation set. The test set is
-used exactly once, in Module 6. Looking at the test set repeatedly while making
-choices is the modelling equivalent of peeking at an A/B test.
+used exactly once in Part I, in Module 6. Looking at the test set repeatedly while making
+choices is the modelling equivalent of peeking at an A/B test. In Part II,
+Modules 7 and 8 never use the test set, and Module 9 uses it once, for its final
+model only.
 
 ---
 
@@ -315,3 +327,34 @@ where it shouldn't be trusted.
 
 **Interview angle:** "How would you build a risk score for X?" / "How would you
 know if the score stopped working?"
+
+---
+
+# Part II — Clustering, Tuning and Ensembles
+
+Part II adds the three topics Part I left out. It uses the same credit data and
+the same locked split as Part I.
+
+---
+
+## <u>Module 7 — Clustering for Segmentation</u> *(recap)*
+
+**Covered in:**
+- Product Analytics Playbook,
+  [`09_segmentation.ipynb`](https://github.com/omri-sabag83/Product-Analytics-Playbook/blob/main/09_segmentation.ipynb),
+  "Part 3 — What k-means does with and without groups (simulated)" and
+  "Part 4 — k-means on the store's buyers"
+
+**Recap:** k-means splits rows into k groups, each row going to the nearest
+group centre; columns are standardized first, so no column dominates the
+distance. k-means always returns k groups, even when the data has none, so a
+clustering gets two checks: the silhouette (how well separated the groups are)
+and stability (whether different random starts give the same groups, measured
+with the ARI, the adjusted Rand index). Clusters describe; they don't explain.
+
+**Compact recompute:** k-means on the credit training rows' card-use behaviour
+(credit limit, share of the limit used, share of the bill repaid, months late),
+with k chosen by the two checks. Then each cluster's default rate: a column the
+clustering never saw, used as an outside check that the clusters differ in
+something that matters, once with months late among the clustered columns and
+once without it.

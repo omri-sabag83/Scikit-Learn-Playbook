@@ -1,9 +1,10 @@
 # Scikit-Learn Playbook
 
 A module-by-module learning playbook for using scikit-learn in analyst work:
-**driver analysis, honest model evaluation, and risk scoring**. Six numbered
-notebooks, each building on the one before it, ending in a calibrated, evaluated
-risk score.
+**driver analysis, honest model evaluation, and risk scoring**. Part I: six
+numbered notebooks, each building on the one before it, ending in a calibrated,
+evaluated risk score. Part II (in progress) adds clustering, hyperparameter
+tuning and ensemble variants.
 
 The program, progress table and per-module detail are in
 [CURRICULUM.md](CURRICULUM.md).
@@ -16,6 +17,7 @@ The program, progress table and per-module detail are in
 | 4 | `04_imbalanced_metrics.ipynb` | Precision, recall, ROC-AUC vs. PR-AUC |
 | 5 | `05_calibration.ipynb` | Reliability diagrams, Brier score, calibration |
 | 6 | `06_risk_score.ipynb` | Points scorecard, risk bands, trust checks |
+| 7 | `07_clustering_segmentation.ipynb` | k-means segmentation (recap): silhouette, stability, groups vs default |
 
 ## Datasets
 
