@@ -20,7 +20,7 @@ three. Neural networks are out of scope in both parts.
 
 ## Progress
 
-`🟩🟩🟩🟩🟩🟩🟩⬜⬜` **78% complete (7/9 modules)**
+`🟩🟩🟩🟩🟩🟩🟩🟩⬜` **89% complete (8/9 modules)**
 
 ⬜ Not started · 🟨 In progress · 🟩 Completed
 
@@ -33,7 +33,7 @@ three. Neural networks are out of scope in both parts.
 | 5 | Calibration: Can You Trust the Probabilities? | 🟩 Completed | 2026-09-28 |
 | 6 | The Risk Score: Building It and Deciding Whether to Trust It | 🟩 Completed | 2026-09-30 |
 | 7 | Clustering for Segmentation *(recap)* | 🟩 Completed | 2026-12-07 |
-| 8 | Hyperparameter Tuning | ⬜ Not started | |
+| 8 | Hyperparameter Tuning | 🟩 Completed | 2026-12-09 |
 | 9 | Ensemble Variants | ⬜ Not started | |
 
 ---
@@ -358,3 +358,46 @@ with k chosen by the two checks. Then each cluster's default rate: a column the
 clustering never saw, used as an outside check that the clusters differ in
 something that matters, once with months late among the clustered columns and
 once without it.
+
+---
+
+## <u>Module 8 — Hyperparameter Tuning</u>
+
+**Concepts**
+- Settings vs. learned values: a **hyperparameter** is a setting chosen before
+  training (e.g. a forest's smallest leaf), while the model learns everything else
+  from the data
+- **Grid search** (every combination of a short list of values) and **random search**
+  (random combinations drawn from ranges), each graded by cross-validation (CV)
+  on the training rows, with scikit-learn's `GridSearchCV` and
+  `RandomizedSearchCV`
+- The cost in computing time: every combination trains one model per CV fold
+- How much the winner really beats the runner-up: differences between combinations
+  compared with the fold-to-fold spread of the CV grades, and checked on the
+  validation rows, which the search never used
+
+**Why it matters**
+A model with its library's default settings can be far from its best, and a
+long search can also "win" by less than the noise in its own grades. A small first search, a few values against the default, shows which of the two you are in before a long search spends its cost. After any search, a winner that leads by less than the noise is not worth switching to.
+
+**Worked example**
+Module 3's forest on the credit data: the default settings, Module 3's
+hand-picked setting (4 values tried on the validation rows), then a grid search
+and a random search over two settings, the smallest leaf and the number of
+columns each question in a tree may choose from, with the same budget of fits. The winner is then
+checked on the validation rows against Module 3's forest.
+
+**Resources**
+- [Tuning the hyper-parameters of an estimator](https://scikit-learn.org/stable/modules/grid_search.html)
+  (scikit-learn user guide §3.2, ~20 min, verified).
+- [Random Search for Hyper-Parameter Optimization](https://www.jmlr.org/papers/v13/bergstra12a.html)
+  (Bergstra & Bengio, Journal of Machine Learning Research 2012, open access,
+  verified). Introduction and Figure 1, ~15 min: why random search often beats a
+  grid when only a few settings matter.
+
+**Exercise type:** is-it-worth-tuning cases: given a search's results table,
+decide whether the winner really beats the starting combination, and why.
+
+**Interview angle:** "How do you tune a model's hyperparameters?" / "Your grid
+search found a better setting. How do you know it's really better?"
+

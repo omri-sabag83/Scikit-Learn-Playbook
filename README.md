@@ -18,6 +18,7 @@ The program, progress table and per-module detail are in
 | 5 | `05_calibration.ipynb` | Reliability diagrams, Brier score, calibration |
 | 6 | `06_risk_score.ipynb` | Points scorecard, risk bands, trust checks |
 | 7 | `07_clustering_segmentation.ipynb` | k-means segmentation (recap): silhouette, stability, groups vs default |
+| 8 | `08_hyperparameter_tuning.ipynb` | Grid vs random search, CV fold-by-fold comparison, validation check |
 
 ## Datasets
 
