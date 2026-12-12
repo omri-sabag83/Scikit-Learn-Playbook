@@ -81,6 +81,13 @@ model only.
 
 ---
 
+# Part I — Driver Analysis, Evaluation and Risk Scoring
+
+Part I builds, one module at a time, from the modelling workflow to an evaluated
+risk score on the credit data (Module 1 uses the bank-marketing data).
+
+---
+
 ## <u>Module 1 — The Modelling Workflow: Splits, Pipelines, Cross-Validation & Leakage</u>
 
 **Concepts**
