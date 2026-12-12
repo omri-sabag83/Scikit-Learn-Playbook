@@ -3,7 +3,7 @@
 A module-by-module learning playbook for using scikit-learn in analyst work:
 **driver analysis, honest model evaluation, and risk scoring**. Part I: six
 numbered notebooks, each building on the one before it, ending in a calibrated,
-evaluated risk score. Part II (in progress) adds clustering, hyperparameter
+evaluated risk score. Part II adds clustering, hyperparameter
 tuning and ensemble variants.
 
 The program, progress table and per-module detail are in
@@ -19,6 +19,7 @@ The program, progress table and per-module detail are in
 | 6 | `06_risk_score.ipynb` | Points scorecard, risk bands, trust checks |
 | 7 | `07_clustering_segmentation.ipynb` | k-means segmentation (recap): silhouette, stability, groups vs default |
 | 8 | `08_hyperparameter_tuning.ipynb` | Grid vs random search, CV fold-by-fold comparison, validation check |
+| 9 | `09_ensemble_variants.ipynb` | Boosting with early stopping, voting and stacking, validation lead check, one test grade |
 
 ## Datasets
 

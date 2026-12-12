@@ -20,7 +20,7 @@ three. Neural networks are out of scope in both parts.
 
 ## Progress
 
-`🟩🟩🟩🟩🟩🟩🟩🟩⬜` **89% complete (8/9 modules)**
+`🟩🟩🟩🟩🟩🟩🟩🟩🟩` **100% complete (9/9 modules)**
 
 ⬜ Not started · 🟨 In progress · 🟩 Completed
 
@@ -34,7 +34,7 @@ three. Neural networks are out of scope in both parts.
 | 6 | The Risk Score: Building It and Deciding Whether to Trust It | 🟩 Completed | 2026-09-30 |
 | 7 | Clustering for Segmentation *(recap)* | 🟩 Completed | 2026-12-07 |
 | 8 | Hyperparameter Tuning | 🟩 Completed | 2026-12-09 |
-| 9 | Ensemble Variants | ⬜ Not started | |
+| 9 | Ensemble Variants | 🟩 Completed | 2026-12-12 |
 
 ---
 
@@ -401,3 +401,47 @@ decide whether the winner really beats the starting combination, and why.
 **Interview angle:** "How do you tune a model's hyperparameters?" / "Your grid
 search found a better setting. How do you know it's really better?"
 
+---
+
+## <u>Module 9 — Ensemble Variants</u>
+
+**Concepts**
+- An **ensemble** is one model built from several models. Module 3's forest is
+  one kind: many trees, each trained on its own random sample of the
+  clients, with their scores averaged
+- **Boosting** (scikit-learn's `HistGradientBoostingClassifier`): trees built one
+  after another, each one correcting the errors of the trees before it.
+  `learning_rate` sets how large each correction is. **Early stopping** stops
+  adding trees once their grade on a set-aside part of the training clients
+  stops improving
+- Combining different models: **voting** (the average of the models' scores)
+  and **stacking** (a logistic regression learns how much weight each model's
+  score gets), with scikit-learn's `VotingClassifier` and `StackingClassifier`
+- Judging a gain: each candidate's lead over Module 3's forest on the validation
+  rows, checked on 300 made-up groups of validation clients as in Module 8, then
+  one grade of the final model on the test rows
+
+**Why it matters**
+Boosting often scores best on tables like this one, and combining models looks
+like free accuracy. But each adds cost: more settings to tune, more training
+time, and a model that is harder to explain. A gain smaller than the noise in
+its grade does not pay for that cost.
+
+**Worked example**
+On the credit data: Module 3's forest and a logistic regression as references,
+boosting tuned with Module 8's random search, then voting and stacking of all
+three. Each candidate's lead over the forest is checked on the validation rows,
+and the final model is graded once on the test rows.
+
+**Resources**
+- [Ensembles: Gradient boosting, random forests, bagging, voting, stacking](https://scikit-learn.org/stable/modules/ensemble.html)
+  (scikit-learn user guide §1.11, verified). Read §1.11.1.1 "Histogram-Based
+  Gradient Boosting", §1.11.4 "Voting Classifier" and §1.11.6 "Stacked
+  generalization", ~30 min.
+
+**Exercise type:** is-the-ensemble-worth-it cases: given each candidate's
+validation lead, decide which model to keep, and why.
+
+**Interview angle:** "What's the difference between a random forest and
+gradient boosting?" / "Your stacked model beats the forest by a tiny margin in AUC
+(area under the receiver operating characteristic curve, Module 1). Do you ship it?"
