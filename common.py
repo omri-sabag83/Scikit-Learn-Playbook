@@ -35,7 +35,7 @@ def load_credit() -> pd.DataFrame:
 
 
 def credit_split(df: pd.DataFrame | None = None):
-    """The locked three-way split for Modules 2-9: 60% train / 20% validation / 20% test.
+    """The locked three-way split for Modules 2-10: 60% train / 20% validation / 20% test.
 
     Stratified on the target, so each part keeps the ~22% default rate.
     The test part is used only twice: by Module 6 (the scorecard) and by Module 9

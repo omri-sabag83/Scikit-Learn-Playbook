@@ -14,13 +14,15 @@ data it hasn't seen?", not "is this coefficient significant?".
 
 **Scope boundary:** Part I (Modules 1–6) leaves out clustering, heavy
 hyperparameter tuning and ensemble variants; Part II (Modules 7–9) covers those
-three. Neural networks are out of scope in both parts.
+three. Part III (Module 10) adds one neural network, compared with Part II's
+models on the same table data. Neural networks for images, audio or text are
+out of scope.
 
 ---
 
 ## Progress
 
-`🟩🟩🟩🟩🟩🟩🟩🟩🟩` **100% complete (9/9 modules)**
+`🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩` **100% complete (10/10 modules)**
 
 ⬜ Not started · 🟨 In progress · 🟩 Completed
 
@@ -35,6 +37,7 @@ three. Neural networks are out of scope in both parts.
 | 7 | Clustering for Segmentation *(recap)* | 🟩 Completed | 2026-12-07 |
 | 8 | Hyperparameter Tuning | 🟩 Completed | 2026-12-09 |
 | 9 | Ensemble Variants | 🟩 Completed | 2026-12-12 |
+| 10 | Neural Networks on Table Data | 🟩 Completed | 2026-12-16 |
 
 ---
 
@@ -63,7 +66,7 @@ explicitly for every driver. No evaluation ever touches data the model was fitte
 on. Every printed statistic gets a plain-English sentence.
 
 **Datasets** (both public, licensed CC BY 4.0, which allows reuse with attribution):
-- **UCI Default of Credit Card Clients** (Yeh & Lien, 2009): Modules 2–9, the
+- **UCI Default of Credit Card Clients** (Yeh & Lien, 2009): Modules 2–10, the
   running dataset. 30,000 Taiwanese card holders (2005), 22.1% defaulted the
   following month. Credit scoring is the classic risk-score use case.
 - **UCI Bank Marketing** (Moro, Laureano & Cortez, 2011): Module 1 only. 45,211
@@ -71,13 +74,13 @@ on. Every printed statistic gets a plain-English sentence.
   documented leaky feature (`duration`), which teaches leakage better than a
   made-up example.
 
-**The locked split** (Modules 2–9): the credit data is split once, with a fixed
+**The locked split** (Modules 2–10): the credit data is split once, with a fixed
 seed, into 60% training / 20% validation / 20% testing (see `common.py`). Modules 2–5
 compare models only on cross-validation and the validation set. The test set is
 used exactly once in Part I, in Module 6. Looking at the test set repeatedly while making
 choices is the modelling equivalent of peeking at an A/B test. In Part II,
 Modules 7 and 8 never use the test set, and Module 9 uses it once, for its final
-model only.
+model only. In Part III, Module 10 never uses it.
 
 ---
 
@@ -452,3 +455,67 @@ validation lead, decide which model to keep, and why.
 **Interview angle:** "What's the difference between a random forest and
 gradient boosting?" / "Your stacked model beats the forest by a tiny margin in AUC
 (area under the receiver operating characteristic curve, Module 1). Do you ship it?"
+
+---
+
+# Part III — Neural Networks on Table Data
+
+Part III adds one neural network and compares it with Part II's models. It uses
+the same credit data and the same locked split as Parts I and II.
+
+---
+
+## <u>Module 10 — Neural Networks on Table Data</u>
+
+**Concepts**
+- A **neural network** (scikit-learn's `MLPClassifier`): the columns feed a
+  layer of **hidden units**. Each unit takes a weighted sum of the columns and
+  sets a negative sum to 0. The output takes a weighted sum of the units and
+  turns it into a score between 0 and 1. A logistic regression is the same model
+  with no hidden layer
+- How a network learns: it starts from random weights, then takes many small
+  steps, each one lowering its error on a small batch of training clients.
+  `learning_rate_init` sets the size of the steps. The columns must be rescaled
+  first (`StandardScaler`)
+- Tuning a network with Module 8's random search, and how much its grade moves
+  with its random starting weights alone
+- Explaining a network: permutation importance (Module 3), side by side with the
+  forest's
+- Where an analyst meets neural networks: mostly as outputs that other teams
+  build, which the analyst checks and slices, e.g. embeddings (lists of numbers
+  that stand for a text's meaning), fraud scores, recommendations and labels on
+  text
+
+**Why it matters**
+Neural networks power the AI tools an analyst uses and many of the scores other
+teams hand over. On a table of clients and columns, though, they usually don't
+beat tree models, and they take more tuning. Knowing both sides lets an analyst
+answer "why didn't you use a neural network?" and check a network's output
+without having built it.
+
+**Worked example**
+On the credit data: a network with and without rescaled columns, then the same
+network with different random starting weights, then Module 8's random search.
+The tuned network is compared on the validation rows with Module 3's forest,
+Module 9's tuned boosting and Module 9's stacking. Its permutation importance is
+compared with the forest's.
+
+**Resources**
+- [But what is a Neural Network?](https://www.3blue1brown.com/lessons/neural-networks)
+  and [Gradient descent, how neural networks learn](https://www.3blue1brown.com/lessons/gradient-descent)
+  (3Blue1Brown, Chapters 1 and 2 of the neural-network series, verified). Video
+  lessons: what the weights and layers are, and how the small steps lower the
+  error.
+- [Neural network models (supervised)](https://scikit-learn.org/stable/modules/neural_networks_supervised.html)
+  (scikit-learn user guide §1.17, verified). Read §1.17.1 "Multi-layer
+  Perceptron" and §1.17.7 "Tips on Practical Use", ~15 min.
+- [Why do tree-based models still outperform deep learning on tabular data?](https://arxiv.org/abs/2207.08815)
+  (Grinsztajn, Oyallon & Varoquaux, 2022, open access, verified). Abstract and
+  introduction, ~10 min: tree models against neural networks on 45 table
+  datasets.
+
+**Exercise type:** is-the-network-worth-it cases: given the network's grades
+and importances, find what a statement claims beyond them.
+
+**Interview angle:** "Why didn't you use a neural network for this?" / "Another
+team hands you a neural network's fraud score. How do you check it?"

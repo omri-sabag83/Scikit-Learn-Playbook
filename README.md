@@ -4,7 +4,8 @@ A module-by-module learning playbook for using scikit-learn in analyst work:
 **driver analysis, honest model evaluation, and risk scoring**. Part I: six
 numbered notebooks, each building on the one before it, ending in a calibrated,
 evaluated risk score. Part II adds clustering, hyperparameter
-tuning and ensemble variants.
+tuning and ensemble variants. Part III adds one neural network, compared with
+Part II's models.
 
 The program, progress table and per-module detail are in
 [CURRICULUM.md](CURRICULUM.md).
@@ -20,6 +21,7 @@ The program, progress table and per-module detail are in
 | 7 | `07_clustering_segmentation.ipynb` | k-means segmentation (recap): silhouette, stability, groups vs default |
 | 8 | `08_hyperparameter_tuning.ipynb` | Grid vs random search, CV fold-by-fold comparison, validation check |
 | 9 | `09_ensemble_variants.ipynb` | Boosting with early stopping, voting and stacking, validation lead check, one test grade |
+| 10 | `10_neural_networks.ipynb` | A neural network on table data: rescaling, random starting weights, random search, validation comparison, permutation importance |
 
 ## Datasets
 
